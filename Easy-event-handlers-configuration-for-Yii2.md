@@ -6,7 +6,7 @@ Add new component to common configuration file: common\config\main.php
 
 ```PHP
 'components' => [
-    'eventsManager' => require 'handlers.php',
+    'handlersManager' => require 'handlers.php',
 ....
 ]
 ```
@@ -29,7 +29,7 @@ return [
 ];
 ```
 
-And last one step - create HandlersManager.php with following content
+Next step - create HandlersManager.php with following content
 
 ```PHP
 namespace common\components;
@@ -73,7 +73,7 @@ class HandlersManager extends Component
     }
 }
 ```
-We defined handler for event 'EVENT_AFTER_FIND' in class Content. You can use you class, add handler method for defined event. In our case testEvent($event){} in class Content
+I defined handler for event 'EVENT_AFTER_FIND' in class Content. You can use you class, add handler method for defined event. In our case testEvent($event){} in class Content
 
 ```PHP
 public static function testEvent($event)
@@ -82,3 +82,10 @@ public static function testEvent($event)
 }
 ```
 
+And last one - make our handlersManager component load automatically on system boot
+
+```PHP
+'bootstrap' => [
+    'handlersManager',
+],
+```
